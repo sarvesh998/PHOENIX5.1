@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PHOENIX - 5.1 - Order Now</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>PHOENIX - 5.1</h1>
+    <p class="lead">
+      The <strong>PHOENIX - 5.1</strong> delivers professional-grade sound with premium <strong>NP 51 HF drivers</strong> for crisp, clear highs and powerful low-end from custom-built outdoor speakers.
+      Designed for competitions, concerts, and large events, PHOENIX - 5.1 offers reliable performance and excellent projection.
+    </p>
+
+    <div class="config">
+      <div><strong>Configuration:</strong> 4 HF setup</div>
+      <div class="price"><strong>Price:</strong> ₹45,000</div>
+    </div>
+
+    <h2>Place Your Order</h2>
+
+    <label for="name">Full Name</label>
+    <input id="name" type="text" placeholder="Your full name">
+
+    <label for="address">Delivery Address</label>
+    <textarea id="address" rows="3" placeholder="Street, City, Landmark, PIN"></textarea>
+
+    <label for="quantity">Quantity (units)</label>
+    <input id="quantity" type="number" min="1" value="1">
+
+    <button id="orderBtn">Order via WhatsApp</button>
+
+    <p class="note">After clicking the button, WhatsApp will open with your order details. We'll contact you to confirm delivery & payment.</p>
+
+    <footer>
+      <strong>B Acoustic and Tech</strong><br>
+      RK Colony, Chikodi, Dist. Belagavi, Karnataka<br>
+      Open daily until 6:00 PM
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      const PRICE = 45000;
+      const phone = "919036966656"; // your WhatsApp number
+      const btn = document.getElementById('orderBtn');
+
+      function buildMessage(name, address, qty, total){
+        return `Order Details:\nProduct: PHOENIX - 5.1 (4 HF setup)\nName: ${name}\nAddress: ${address}\nQuantity: ${qty}\nTotal Price: ₹${total.toLocaleString()}`;
+      }
+
+      btn.addEventListener('click', function(){
+        const name = document.getElementById('name').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const qtyEl = document.getElementById('quantity');
+        const qty = parseInt(qtyEl.value, 10) || 0;
+
+        if(!name){ alert('Please enter your name.'); return; }
+        if(!address){ alert('Please enter your address.'); return; }
+        if(qty < 1){ alert('Quantity must be at least 1.'); return; }
+
+        const total = PRICE * qty;
+        const msg = buildMessage(name, address, qty, total);
+        const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+        window.open(url, '_blank');
+      });
+    })();
+  </script>
+</body>
+</html>
